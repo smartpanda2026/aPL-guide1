@@ -1,0 +1,709 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>APS Guide – Diagnosis &amp; Management</title>
+<!-- Font Awesome 6 (free) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+body {
+background: #f4f7fc;
+padding: 2rem 1rem;
+display: flex;
+justify-content: center;
+}
+
+.app {
+max-width: 1100px;
+width: 100%;
+background: white;
+border-radius: 32px;
+box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.25);
+padding: 2rem 2rem 2.5rem;
+transition: all 0.2s;
+}
+
+h1 {
+font-size: 2rem;
+font-weight: 600;
+color: #0b2b4a;
+display: flex;
+align-items: center;
+gap: 0.6rem;
+letter-spacing: -0.3px;
+border-bottom: 2px solid #e6edf5;
+padding-bottom: 0.75rem;
+margin-bottom: 0.8rem;
+}
+
+h1 i {
+color: #2a6f97;
+font-size: 1.8rem;
+}
+
+.badge {
+background: #d4e2f0;
+color: #1a4b6d;
+font-size: 0.75rem;
+font-weight: 600;
+padding: 0.2rem 0.9rem;
+border-radius: 40px;
+margin-left: 0.75rem;
+letter-spacing: 0.2px;
+}
+
+/* Tab Navigation */
+.tab-nav {
+display: flex;
+gap: 0.5rem;
+margin-bottom: 1.8rem;
+border-bottom: 2px solid #e6edf5;
+padding-bottom: 0;
+flex-wrap: wrap;
+}
+.tab-btn {
+background: transparent;
+border: none;
+padding: 0.6rem 1.4rem;
+font-weight: 600;
+color: #3d5f7a;
+cursor: pointer;
+border-radius: 12px 12px 0 0;
+font-size: 0.95rem;
+display: flex;
+align-items: center;
+gap: 0.4rem;
+transition: all 0.15s;
+border-bottom: 3px solid transparent;
+margin-bottom: -2px;
+}
+.tab-btn:hover {
+background: #f0f6fe;
+color: #1a4b6d;
+}
+.tab-btn.active {
+color: #0b2b4a;
+background: #ffffff;
+border-bottom: 3px solid #2a6f97;
+}
+
+.tab-pane {
+display: none;
+animation: fade 0.2s ease;
+}
+.tab-pane.active {
+display: block;
+}
+@keyframes fade { from { opacity: 0.3; } to { opacity: 1; } }
+
+.grid-2col {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1.8rem;
+margin-top: 0.5rem;
+}
+
+.card {
+background: #ffffff;
+border-radius: 24px;
+padding: 1.6rem 1.6rem 2rem;
+box-shadow: 0 4px 12px rgba(0, 20, 40, 0.06);
+border: 1px solid #e9eef4;
+transition: 0.15s;
+}
+
+.card:hover {
+border-color: #cbdae8;
+box-shadow: 0 8px 20px rgba(0, 40, 80, 0.06);
+}
+
+.card-title {
+font-size: 1.2rem;
+font-weight: 600;
+color: #0b2b4a;
+display: flex;
+align-items: center;
+gap: 0.6rem;
+margin-bottom: 1.2rem;
+}
+
+.card-title i {
+color: #2a6f97;
+width: 1.8rem;
+font-size: 1.3rem;
+}
+
+.criteria-list {
+list-style: none;
+padding: 0;
+}
+
+.criteria-list li {
+padding: 0.6rem 0 0.6rem 2rem;
+border-bottom: 1px solid #f0f4fa;
+position: relative;
+font-size: 0.95rem;
+line-height: 1.5;
+color: #1e3a5f;
+}
+
+.criteria-list li:last-child {
+border-bottom: none;
+}
+
+.criteria-list li::before {
+content: "▹";
+position: absolute;
+left: 0.2rem;
+color: #2a6f97;
+font-weight: 700;
+}
+
+.criteria-list li strong {
+color: #0b2b4a;
+}
+
+.highlight-box {
+background: #f0f6fe;
+border-radius: 18px;
+padding: 1.2rem 1.5rem;
+margin: 1.2rem 0 0.6rem;
+border-left: 5px solid #2a6f97;
+}
+
+.highlight-box p {
+font-size: 0.95rem;
+color: #1a405e;
+line-height: 1.6;
+}
+
+.highlight-box i {
+color: #1f5a7a;
+margin-right: 0.5rem;
+}
+
+.step-group {
+margin-top: 1.5rem;
+}
+
+.step-item {
+display: flex;
+align-items: flex-start;
+gap: 1rem;
+padding: 0.9rem 0;
+border-bottom: 1px solid #edf2f8;
+cursor: pointer;
+transition: background 0.1s;
+border-radius: 12px;
+padding: 0.75rem 0.5rem;
+margin: 0 -0.5rem;
+}
+.step-item:last-child {
+border-bottom: none;
+}
+.step-item:hover {
+background: #f8fafd;
+}
+
+.step-num {
+background: #dce8f5;
+color: #1a4b6d;
+font-weight: 700;
+font-size: 0.8rem;
+width: 28px;
+height: 28px;
+border-radius: 30px;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+margin-top: 0.1rem;
+transition: background 0.2s;
+}
+.step-item.open .step-num {
+background: #2a6f97;
+color: white;
+}
+
+.step-content {
+flex: 1;
+}
+
+.step-content .title {
+font-weight: 600;
+color: #0b2b4a;
+font-size: 1rem;
+display: flex;
+align-items: center;
+gap: 0.3rem;
+}
+.toggle-icon {
+margin-left: 0.3rem;
+transition: transform 0.2s;
+color: #2a6f97;
+font-size: 0.8rem;
+}
+.step-item.open .toggle-icon {
+transform: rotate(180deg);
+}
+
+.step-content .desc {
+color: #2d4b6e;
+font-size: 0.92rem;
+line-height: 1.5;
+margin-top: 0.2rem;
+}
+
+.step-content .desc i {
+color: #3a7ca5;
+width: 1.2rem;
+}
+
+.step-detail {
+margin-top: 0.7rem;
+padding: 0.7rem 1rem;
+background: #f7fafd;
+border-left: 3px solid #b7cde0;
+border-radius: 8px;
+font-size: 0.85rem;
+color: #1e3b5a;
+display: none;
+}
+.step-item.open .step-detail {
+display: block;
+}
+
+.pill {
+display: inline-block;
+background: #e1eaf3;
+border-radius: 40px;
+padding: 0.15rem 0.9rem;
+font-size: 0.75rem;
+font-weight: 600;
+color: #1a4b6d;
+margin-right: 0.3rem;
+}
+
+.table-wrap {
+overflow-x: auto;
+margin: 1rem 0 0.2rem;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+font-size: 0.9rem;
+}
+
+th {
+text-align: left;
+background: #e9f0f8;
+padding: 0.7rem 0.9rem;
+color: #0b2b4a;
+font-weight: 600;
+}
+
+td {
+padding: 0.7rem 0.9rem;
+border-bottom: 1px solid #eef3f9;
+vertical-align: top;
+color: #1e3a5f;
+}
+
+tr:last-child td {
+border-bottom: none;
+}
+
+.ref-note {
+margin-top: 1.8rem;
+font-size: 0.8rem;
+color: #4d6f8f;
+border-top: 1px solid #e2ebf5;
+padding-top: 1.2rem;
+display: flex;
+flex-wrap: wrap;
+gap: 1rem 1.8rem;
+}
+
+.ref-note i {
+color: #2a6f97;
+margin-right: 0.3rem;
+}
+
+.ref-note a {
+color: #1f5a7a;
+text-decoration: none;
+border-bottom: 1px dotted #b6cfE5;
+}
+
+.ref-note a:hover {
+border-bottom: 1px solid #1f5a7a;
+}
+
+/* Tooltips */
+.tooltip {
+position: relative;
+display: inline-block;
+border-bottom: 1px dotted #4b7a9c;
+cursor: help;
+}
+.tooltip .tooltiptext {
+visibility: hidden;
+background: #1e3a5f;
+color: #fff;
+text-align: left;
+border-radius: 8px;
+padding: 0.5rem 0.8rem;
+font-size: 0.8rem;
+line-height: 1.4;
+position: absolute;
+z-index: 10;
+bottom: 125%;
+left: 50%;
+transform: translateX(-50%);
+white-space: nowrap;
+box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.tooltip .tooltiptext::after {
+content: "";
+position: absolute;
+top: 100%;
+left: 50%;
+margin-left: -5px;
+border-width: 5px;
+border-style: solid;
+border-color: #1e3a5f transparent transparent transparent;
+}
+.tooltip:hover .tooltiptext {
+visibility: visible;
+}
+/* For long tooltips break line */
+.tooltip .tooltiptext.multiline {
+white-space: normal;
+width: 220px;
+}
+
+@media (max-width: 800px) {
+.app {
+padding: 1.5rem;
+}
+.grid-2col {
+grid-template-columns: 1fr;
+gap: 1.5rem;
+}
+h1 {
+font-size: 1.6rem;
+flex-wrap: wrap;
+}
+.tab-btn {
+font-size: 0.85rem;
+padding: 0.5rem 1rem;
+}
+}
+
+@media print {
+body {
+background: white;
+padding: 0.5rem;
+}
+.app {
+box-shadow: none;
+border: 1px solid #ccc;
+}
+.card {
+box-shadow: none;
+border: 1px solid #ddd;
+break-inside: avoid;
+}
+.step-detail {
+display: block !important;
+}
+.tab-nav, .toggle-icon { display: none; }
+.tab-pane { display: block !important; }
+.tooltip .tooltiptext { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>
+<i class="fas fa-heart-pulse"></i> APS Guide
+<span class="badge"><i class="far fa-clock"></i> 2025–2026 update</span>
+</h1>
+
+<!-- Tab navigation -->
+<div class="tab-nav" role="tablist">
+<button class="tab-btn active" data-tab="tab-overview"><i class="fas fa-book-medical"></i> APS Overview</button>
+<button class="tab-btn" data-tab="tab-comparison"><i class="fas fa-venus-mars"></i> Arterial Thrombosis Comparison</button>
+</div>
+
+<!-- Tab panes -->
+<div class="tab-content">
+<!-- Overview Tab (Diagnosis + Treatment) -->
+<div id="tab-overview" class="tab-pane active">
+<div class="grid-2col">
+<!-- left column: diagnosis -->
+<div class="card">
+<div class="card-title">
+<i class="fas fa-stethoscope"></i> Diagnosis
+</div>
+
+<ul class="criteria-list">
+<li><strong>Clinical event</strong> – objectively confirmed venous, arterial, or microvascular thrombosis <span style="color:#3a6d8f;">OR</span> pregnancy morbidity <span style="color:#3a6d8f;">AND</span></li>
+<li><strong>Persistent <span class="tooltip">aPL<span class="tooltiptext">antiphospholipid antibodies</span></span></strong> – <span class="tooltip">lupus anticoagulant (LA)<span class="tooltiptext">Detected by phospholipid-dependent coagulation tests</span></span>, IgG/IgM anticardiolipin (<span class="tooltip">aCL<span class="tooltiptext">anticardiolipin antibodies</span></span>), or IgG/IgM anti‑β2‑glycoprotein I (<span class="tooltip">aβ2GPI<span class="tooltiptext">anti‑β2‑glycoprotein I antibodies</span></span>) on two occasions ≥12 weeks apart[reference:7][reference:8]</li>
+</ul>
+
+<div class="highlight-box">
+<p><i class="fas fa-notes-medical"></i> <strong>2023 ACR/EULAR classification</strong> (research/study use): entry criterion (aPL+ within 3 years) + weighted scoring across 6 clinical domains (macrovascular venous/arterial, microvascular, obstetric, cardiac valve, haematologic) and 2 laboratory domains. Score ≥3 in both clinical and laboratory domains for classification[reference:9][reference:10].</p>
+</div>
+
+<div style="margin-top: 1.2rem;">
+<p style="font-weight:600; color:#0b2b4a; font-size:0.95rem;"><i class="fas fa-flask" style="color:#2a6f97;"></i> Core laboratory tests</p>
+<ul class="criteria-list" style="margin-top:0.2rem;">
+<li><span class="tooltip">Lupus anticoagulant (LA)<span class="tooltiptext">Two‑step assay: screening and confirmation</span></span> – <span style="font-size:0.85rem; color:#3d5f7a;">(two‑step assay)</span></li>
+<li>IgG/IgM anticardiolipin antibodies (<span class="tooltip">aCL<span class="tooltiptext">moderate/high titre ≥40 GPL/MPL or >99th percentile</span></span>) – <span style="font-size:0.85rem; color:#3d5f7a;">moderate/high titre (≥40 GPL/MPL or >99th percentile)</span></li>
+<li>IgG/IgM anti‑β2‑glycoprotein I (<span class="tooltip">aβ2GPI<span class="tooltiptext">moderate/high titre ≥99th percentile</span></span>) – <span style="font-size:0.85rem; color:#3d5f7a;">moderate/high titre (≥99th percentile)</span></li>
+</ul>
+<p style="font-size:0.85rem; color:#3d5f7a; margin-top:0.6rem;"><i class="far fa-circle-check"></i> Persistence confirmed by repeat testing after ≥12 weeks[reference:11].</p>
+</div>
+</div>
+
+<!-- right column: treatment overview (with expandable steps) -->
+<div class="card">
+<div class="card-title">
+<i class="fas fa-prescription-bottle"></i> Treatment overview <span style="font-size:0.75rem; font-weight:400; color:#3d6f8f;">(click to expand)</span>
+</div>
+
+<div class="step-group">
+<div class="step-item">
+<div class="step-num">1</div>
+<div class="step-content">
+<div class="title">Venous thrombosis (VTE) <i class="fas fa-chevron-down toggle-icon"></i></div>
+<div class="desc"><i class="fas fa-arrow-right"></i> Long‑term warfarin, target <span class="tooltip">INR<span class="tooltiptext">International Normalized Ratio</span></span> 2.0–3.0 (often 2.5). Indefinite duration due to persistent aPL[reference:12].</div>
+<div class="step-detail">
+<i class="fas fa-info-circle"></i> <strong>Details:</strong> Bridge with <span class="tooltip">LMWH<span class="tooltiptext">low‑molecular‑weight heparin</span></span> until INR therapeutic. In recurrent VTE despite target 2.5, consider higher INR 3.0–4.0 or addition of low‑dose aspirin.
+</div>
+</div>
+</div>
+<div class="step-item">
+<div class="step-num">2</div>
+<div class="step-content">
+<div class="title">Arterial thrombosis <i class="fas fa-chevron-down toggle-icon"></i></div>
+<div class="desc"><i class="fas fa-arrow-right"></i> Warfarin (target INR 2.5) <strong>plus</strong> low‑dose aspirin. Some guidelines suggest higher INR for recurrent events[reference:13].</div>
+<div class="step-detail">
+<i class="fas fa-info-circle"></i> <strong>Details:</strong> Dual pathway inhibition (anticoagulant + antiplatelet) reduces recurrence. In acute stroke, exclude haemorrhage before starting antithrombotics. For recurrent arterial events, consider INR 3.0–4.0.
+</div>
+</div>
+</div>
+<div class="step-item">
+<div class="step-num">3</div>
+<div class="step-content">
+<div class="title">Obstetric APS <i class="fas fa-chevron-down toggle-icon"></i></div>
+<div class="desc"><i class="fas fa-arrow-right"></i> Low‑dose aspirin + prophylactic LMWH starting from pregnancy confirmation, continued through delivery and 6–12 weeks postpartum[reference:14][reference:15].</div>
+<div class="step-detail">
+<i class="fas fa-info-circle"></i> <strong>Details:</strong> For refractory obstetric APS, addition of hydroxychloroquine and/or low‑dose prednisolone may be considered. Enoxaparin 40 mg once daily typical; dose adjusted by anti‑Xa in high‑risk cases.
+</div>
+</div>
+</div>
+<div class="step-item">
+<div class="step-num">4</div>
+<div class="step-content">
+<div class="title">Asymptomatic aPL+ (no thrombosis) <i class="fas fa-chevron-down toggle-icon"></i></div>
+<div class="desc"><i class="fas fa-arrow-right"></i> Low‑dose aspirin (primary prophylaxis) and strict cardiovascular risk factor control[reference:16][reference:17].</div>
+<div class="step-detail">
+<i class="fas fa-info-circle"></i> <strong>Details:</strong> Aggressive management of hypertension, dyslipidaemia, smoking cessation. Hydroxychloroquine may be considered, especially in SLE-associated aPL.
+</div>
+</div>
+</div>
+<div class="step-item">
+<div class="step-num">5</div>
+<div class="step-content">
+<div class="title">Catastrophic APS (CAPS) <i class="fas fa-chevron-down toggle-icon"></i></div>
+<div class="desc"><i class="fas fa-arrow-right"></i> Multiorgan failure – urgent multidisciplinary approach: anticoagulation, corticosteroids, plasma exchange / IVIG. <span class="pill"><i class="far fa-clock"></i> rare</span></div>
+<div class="step-detail">
+<i class="fas fa-info-circle"></i> <strong>Details:</strong> CAPS registry mortality ~50%. Triple therapy (anticoagulation + steroids + plasma exchange and/or IVIG) improves survival. Treat underlying trigger (infection, surgery).
+</div>
+</div>
+</div>
+</div>
+
+<div class="highlight-box" style="margin-top:0.2rem;">
+<p><i class="fas fa-lightbulb"></i> <strong>Key points</strong> – Avoid oestrogen‑containing contraceptives in aPL‑positive women[reference:18]. Hydroxychloroquine may be considered as an adjunct in primary APS[reference:19]. <span class="tooltip">DOACs<span class="tooltiptext multiline">Direct oral anticoagulants (rivaroxaban, apixaban, etc.) – controversial in APS, especially triple‑positive or arterial events; generally not first‑line</span></span> remain controversial in APS[reference:20].</p>
+</div>
+</div>
+</div>
+
+<!-- full-width: detailed management table -->
+<div style="margin-top: 2rem; background: #fafcff; border-radius: 24px; padding: 1.2rem 1.5rem 1rem; border: 1px solid #e6edf5;">
+<div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+<i class="fas fa-list-check" style="color:#1f5a7a; font-size:1.2rem;"></i>
+<span style="font-weight:600; color:#0b2b4a; font-size:1rem;">Management by clinical scenario</span>
+<span style="margin-left:auto; font-size:0.75rem; color:#3d6f8f;"><i class="far fa-file-lines"></i> based on BSH 2024 &amp; Polish 2025 guidelines</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th style="width:22%;">Scenario</th>
+<th style="width:40%;">Anticoagulation / treatment</th>
+<th style="width:38%;">Additional notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>First VTE</strong></td>
+<td>Warfarin INR 2.0–3.0 (target 2.5) <br/> <span style="font-size:0.8rem; color:#3d5f7a;">indefinite</span></td>
+<td>LMWH bridge until INR therapeutic. Recurrent VTE → consider INR 3.0–4.0[reference:21].</td>
+</tr>
+<tr>
+<td><strong>Arterial thrombosis</strong><br/><span style="font-size:0.8rem; color:#3d5f7a;">(stroke / TIA / peripheral)</span></td>
+<td>Warfarin INR 2.5 + low‑dose aspirin (75–100 mg)</td>
+<td>Higher INR (3.0–4.0) may be considered for recurrent arterial events[reference:22].</td>
+</tr>
+<tr>
+<td><strong>Obstetric APS</strong><br/><span style="font-size:0.8rem; color:#3d5f7a;">(pregnancy)</span></td>
+<td>Low‑dose aspirin + prophylactic LMWH <br/> <span style="font-size:0.8rem; color:#3d5f7a;">start at pregnancy confirmation</span></td>
+<td>Continue aspirin + LMWH through delivery; postpartum LMWH 6–12 weeks[reference:23].</td>
+</tr>
+<tr>
+<td><strong>Asymptomatic aPL+</strong><br/><span style="font-size:0.8rem; color:#3d5f7a;">(no prior event)</span></td>
+<td>Low‑dose aspirin (75–100 mg) for primary prevention</td>
+<td>Aggressive risk factor modification: BP, lipids, smoking, diabetes[reference:24].</td>
+</tr>
+<tr>
+<td><strong>Catastrophic APS (CAPS)</strong></td>
+<td>Anticoagulation + corticosteroids + plasma exchange / IVIG</td>
+<td>Multiorgan failure – requires ICU and multidisciplinary team[reference:25][reference:26].</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="font-size:0.8rem; color:#4d6f8f; margin-top:0.8rem; display:flex; gap:1.2rem; flex-wrap:wrap;">
+<span><i class="fas fa-circle-info" style="color:#2a6f97;"></i> aPL = antiphospholipid antibodies (LA, aCL, aβ2GPI)</span>
+<span><i class="fas fa-circle-info" style="color:#2a6f97;"></i> Persistence requires two positive tests ≥12 weeks apart</span>
+</div>
+</div>
+
+<!-- references & disclaimer -->
+<div class="ref-note">
+<span><i class="fas fa-book-open"></i> Guidelines: 2023 ACR/EULAR classification criteria[reference:27][reference:28]; BSH 2024[reference:29][reference:30]; Polish 2025[reference:31]; ISTH-SSC laboratory guidance 2025[reference:32].</span>
+<span><i class="fas fa-triangle-exclamation" style="color:#b13e3e;"></i> For clinical decision support only – always verify with local protocols and specialist consultation.</span>
+</div>
+</div>
+
+<!-- Comparison Tab: Arterial Thrombosis Predilection -->
+<div id="tab-comparison" class="tab-pane">
+<div class="card" style="margin-top:0;">
+<div class="card-title">
+<i class="fas fa-balance-scale"></i> Arterial Thrombosis: APS vs Other Causes
+</div>
+<p style="font-size:0.9rem; color:#2d4b6e; margin-bottom:1rem;">
+APS-related arterial thrombosis often affects younger individuals, lacks typical atherosclerotic risk factors, and can involve unusual vascular beds. Below is a comparison of predilection sites and distinguishing features.
+</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Typical Arterial Sites</th>
+<th>Distinguishing Features</th>
+<th>Key Laboratory / Imaging</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Antiphospholipid syndrome</strong></td>
+<td>Cerebral (stroke/TIA, young), coronary, peripheral limb, visceral (renal, splenic), recurrent, multiple sites</td>
+<td>Young age (<50), pregnancy morbidity, livedo reticularis, thrombocytopenia, prolonged aPTT</td>
+<td>Persistent aPL (LA, aCL, aβ2GPI); often normal vascular imaging except acute thrombus</td>
+</tr>
+<tr>
+<td><strong>Atherosclerosis</strong></td>
+<td>Carotid bifurcation, coronary, lower limb (large arteries), aortic</td>
+<td>Older age, traditional risk factors (HTN, DM, smoking, dyslipidaemia), calcified plaques</td>
+<td>Lipid profile, Doppler/CTA showing atheroma; aPL negative</td>
+</tr>
+<tr>
+<td><strong>Atrial Fibrillation</strong></td>
+<td>Cerebral (embolic, often large vessel), mesenteric, limb</td>
+<td>Irregular pulse, history of AF, left atrial enlargement, older age</td>
+<td>ECG/Holter; normal aPL</td>
+</tr>
+<tr>
+<td><strong>Myeloproliferative neoplasms</strong></td>
+<td>Cerebral, splanchnic (portal/hepatic/mesenteric), limb microvasculature</td>
+<td>Splenomegaly, erythromelalgia, pruritus, elevated blood counts, JAK2 mutation</td>
+<td>CBC, JAK2/CALR/MPL mutation; aPL negative</td>
+</tr>
+<tr>
+<td><strong>Paradoxical embolism (PFO)</strong></td>
+<td>Cerebral (cryptogenic, often young)</td>
+<td>Valsalva-provoking event, migraine, evidence of DVT, right-to-left shunt</td>
+<td>Bubble study (TEE/TCD); aPL negative; PFO confirmed</td>
+</tr>
+<tr>
+<td><strong>Vasculitis (large/medium vessel)</strong></td>
+<td>Aortic arch, renal, mesenteric, sometimes cerebral</td>
+<td>Constitutional symptoms, elevated ESR/CRP, aneurysms, skin/mucosal lesions</td>
+<td>ANCA, ANA, angiography; aPL usually negative (may be transient)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-box" style="margin-top:1rem;">
+<p><i class="fas fa-lightbulb"></i> <strong>Clinical pearl:</strong> Suspect APS in any unexplained arterial thrombosis in a patient <50 years old, especially without cardiovascular risk factors, or with recurrent events, pregnancy loss, or prolonged aPTT. Testing for aPL and repeating after 12 weeks is essential.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+(function() {
+// Tab switching
+const tabButtons = document.querySelectorAll('.tab-btn');
+const panes = document.querySelectorAll('.tab-pane');
+
+tabButtons.forEach(btn => {
+btn.addEventListener('click', () => {
+// Remove active class from all buttons and panes
+tabButtons.forEach(b => b.classList.remove('active'));
+panes.forEach(p => p.classList.remove('active'));
+
+// Add active to clicked button
+btn.classList.add('active');
+// Show corresponding pane
+const targetId = btn.getAttribute('data-tab');
+const targetPane = document.getElementById(targetId);
+if (targetPane) targetPane.classList.add('active');
+});
+});
+
+// Expand/collapse treatment steps
+const stepItems = document.querySelectorAll('.step-item');
+stepItems.forEach(item => {
+item.addEventListener('click', function(e) {
+// Toggle open class
+this.classList.toggle('open');
+});
+});
+})();
+</script>
+</body>
+</html>
+
+
